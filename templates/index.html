@@ -151,9 +151,11 @@ footer{text-align:center;color:var(--muted);padding:26px;font-size:13px}
 <div class="container" id="form">
   <div class="disclaimer"><b>Model estimate only.</b> This is not an official alert. Follow J&amp;K Disaster Management / I&amp;FC advisories and call 112 in an emergency.</div>
 
+{% if error is defined and error %}
 <div class="error"><h3>Prediction error</h3>{{ error }}</div>
+{% endif %}
 
- 
+{% if results is defined and results %}
   <div class="panel results {{ results.level }}" id="results">
     <div class="level">{{ results.level_text }}</div>
     <div class="cards">
@@ -167,11 +169,11 @@ footer{text-align:center;color:var(--muted);padding:26px;font-size:13px}
     </div>
     <div class="detail">
      
-      <p><strong>{{ name }}</strong><br>{{ value }}</p>
+      {% if name is defined or value is defined %}<p><strong>{{ name|default('') }}</strong><br>{{ value|default('') }}</p>{% endif %}
       
     </div>
   </div>
-  
+{% endif %}
 
   <form method="POST" action="#results">
     <div class="panel">
@@ -247,7 +249,7 @@ footer{text-align:center;color:var(--muted);padding:26px;font-size:13px}
 
 <footer>Jhelum Flood Intelligence System - Machine learning based flood prediction project for Kashmir</footer>
 
-<script id="saved" type="application/json">{{ saved|tojson }}</script>
+<script id="saved" type="application/json">{{ saved|default({})|tojson }}</script>
 <script>
 function fillStation(){
   const s=document.getElementById("station_select"), o=s.options[s.selectedIndex];
