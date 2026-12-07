@@ -1,272 +1,348 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jhelum Flood Emergency System - Kashmir</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{
-  --night:#07131f; --deep:#0c2236; --panel:#102c44; --line:#24475f;
-  --water:#2a8fa8; --foam:#cfe9ef; --text:#e8f1f5; --muted:#8fb0c0;
-  --siren:#e5322d; --amber:#f5a623; --ok:#3ecf8e;
-  --head:'Barlow Condensed','Arial Narrow',Arial,sans-serif;
-  --body:'Barlow',Arial,sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--night);color:var(--text);font-family:var(--body);line-height:1.5}
-h1,h2,h3{font-family:var(--head);margin:0;letter-spacing:.01em}
+    <title>Jhelum Flood Intelligence System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 
-/* emergency strip */
-.strip{background:var(--siren);color:#fff;font-weight:600;font-size:14px;overflow:hidden;white-space:nowrap}
-.strip div{display:inline-block;padding:8px 0;animation:marquee 28s linear infinite}
-.strip span{margin:0 28px}
-@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 6%;background:var(--deep);border-bottom:1px solid var(--line)}
-.brand{font-family:var(--head);font-size:22px;font-weight:700}
-.sos{display:flex;gap:10px;font-size:13px}
-.sos a{color:#fff;text-decoration:none;border:1px solid var(--siren);padding:6px 12px;border-radius:6px;background:rgba(229,50,45,.18)}
-.sos a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #edf3f8;
+            color: #243447;
+        }
 
-/* hero with flood scene */
-.hero{position:relative;min-height:440px;overflow:hidden;background:linear-gradient(#3b4f61,#6d8594 55%,#8aa1ad)}
-.hero svg{position:absolute;inset:0;width:100%;height:100%}
-.hero-text{position:relative;z-index:2;padding:48px 6% 0;max-width:720px}
-.hero-text h1{font-size:clamp(38px,7vw,68px);line-height:.98;text-shadow:0 2px 14px rgba(0,0,0,.5)}
-.hero-text p{font-size:18px;max-width:520px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
-.badge{display:inline-block;background:var(--siren);padding:4px 12px;border-radius:4px;font-weight:600;font-size:13px;margin-bottom:14px;animation:pulse 1.6s infinite}
-@keyframes pulse{50%{opacity:.55}}
-.wave1{animation:drift 9s ease-in-out infinite alternate}
-.wave2{animation:drift 6s ease-in-out infinite alternate-reverse}
-@keyframes drift{to{transform:translateX(-40px)}}
+        .header {
+            background: linear-gradient(135deg, #063b59, #087e8b);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 14px;
+            margin-bottom: 20px;
+        }
 
-.container{max-width:1050px;margin:-30px auto 0;padding:0 18px 30px;position:relative;z-index:3}
-.disclaimer{background:var(--deep);border:1px solid var(--amber);color:#ffd48a;padding:12px 16px;border-radius:8px;font-size:14px;margin-bottom:20px}
-.panel{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--water);border-radius:10px;padding:24px;margin-bottom:20px}
-.panel h2{font-size:26px;margin-bottom:4px}
-.panel .sub{color:var(--muted);font-size:14px;margin:0 0 18px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.full{grid-column:1/-1}
-label{display:block;margin-bottom:6px;font-size:13px;font-weight:600;color:var(--foam)}
-input,select{width:100%;padding:13px;border-radius:7px;border:1px solid #3a6078;background:#081827;color:#fff;font:inherit;font-size:15px}
-input:focus,select:focus{border-color:var(--water)}
-input[readonly]{background:#16364d;color:var(--muted)}
-.help{font-size:12px;color:var(--muted);margin-top:6px}
-.btn{width:100%;padding:17px;border:0;border-radius:8px;background:var(--siren);color:#fff;font:700 22px var(--head);letter-spacing:.04em;cursor:pointer;margin-top:16px}
-.btn:hover{background:#ff4640}
-.btn-ghost{width:100%;padding:12px;border:1px solid #4d7289;border-radius:8px;background:transparent;color:var(--foam);cursor:pointer;margin-top:10px;font:inherit}
-.error{background:#4b1c25;border:1px solid var(--siren);color:#ffc2c9;padding:16px;border-radius:9px;margin-bottom:18px}
+        .header h1 {
+            margin: 0 0 10px;
+        }
 
-/* results */
-.results{border-left-width:8px}
-.results.normal{border-left-color:var(--ok)}
-.results.alert{border-left-color:var(--amber)}
-.results.danger,.results.extreme{border-left-color:var(--siren)}
-.level{display:inline-block;padding:6px 14px;border-radius:5px;font:700 22px var(--head);margin-bottom:16px}
-.normal .level{background:var(--ok);color:#052a1a}
-.alert .level{background:var(--amber);color:#2b1a00}
-.danger .level,.extreme .level{background:var(--siren);color:#fff}
-.extreme .level{animation:pulse 1s infinite}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
-.card{background:#0a2236;border:1px solid var(--line);border-radius:9px;padding:18px}
-.card small{color:var(--muted)}
-.card h3{font-size:44px;margin-top:4px}
-.card h3 span{font-size:20px;color:var(--muted)}
-.meter{height:12px;background:#081827;border-radius:6px;margin-top:10px;overflow:hidden;position:relative}
-.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--amber) 70%,var(--siren))}
-.detail{margin-top:18px}
-.detail p{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
-.detail p:last-child{border:0}
-.detail strong{color:var(--foam)}
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+        }
 
-.helplines{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
-.helplines div{background:var(--deep);border:1px solid var(--line);padding:14px;border-radius:8px}
-.helplines b{font:700 28px var(--head);color:var(--amber);display:block}
-footer{text-align:center;color:var(--muted);padding:26px;font-size:13px}
+        h2 {
+            color: #087e8b;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+            margin-top: 28px;
+        }
 
-@media(max-width:650px){
-  .grid,.cards,.helplines{grid-template-columns:1fr}
-  .sos{display:none}
-  .hero{min-height:380px}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style>
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccd5df;
+            border-radius: 7px;
+            background: white;
+            font-size: 15px;
+        }
+
+        input[readonly] {
+            background: #eef3f8;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 8px;
+            background: #087e8b;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #065f68;
+        }
+
+        .reset {
+            background: #526477;
+            margin-top: 10px;
+        }
+
+        .result {
+            background: #e8f7ef;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 10px;
+        }
+
+        .result p {
+            padding: 10px;
+            border-bottom: 1px solid #cce5d6;
+        }
+
+        .error {
+            background: #ffe7e7;
+            color: #a00000;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+
+        .note {
+            background: #eef6fb;
+            padding: 12px;
+            border-radius: 8px;
+            color: #345;
+            font-size: 14px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #667;
+            font-size: 13px;
+        }
+    </style>
 </head>
+
 <body>
 
-<div class="strip" aria-hidden="true"><div>
-  <span>FLOOD WATCH - JHELUM BASIN</span><span>EMERGENCY HELPLINE 112</span><span>SDRF KASHMIR 0194-2506070</span><span>MOVE TO HIGHER GROUND WHEN WARNED</span>
-  <span>FLOOD WATCH - JHELUM BASIN</span><span>EMERGENCY HELPLINE 112</span><span>SDRF KASHMIR 0194-2506070</span><span>MOVE TO HIGHER GROUND WHEN WARNED</span>
-</div></div>
-
-<div class="topbar">
-  <div class="brand">JHELUM FLOOD INTELLIGENCE - KASHMIR</div>
-  <div class="sos"><a href="tel:112">Call 112</a><a href="#form">Run assessment</a></div>
+<div class="header">
+    <h1>Jhelum Flood Intelligence System</h1>
+    <p>River Monitoring • Flood Prediction • Urban Waterlogging</p>
 </div>
 
-<section class="hero">
-  <svg viewBox="0 0 1200 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Flooded Kashmir valley with mountains, submerged houses and a rescue boat">
-    <defs>
-      <linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9db3"/><stop offset="1" stop-color="#0d3550"/></linearGradient>
-    </defs>
-    <!-- Pir Panjal ranges with snow -->
-    <path d="M0 250 L120 130 L190 190 L300 70 L420 200 L520 120 L640 210 L760 90 L880 200 L1000 130 L1200 230 L1200 440 L0 440Z" fill="#33485a"/>
-    <path d="M300 70 L262 118 L290 112 L305 130 L330 108 L352 120Z M760 90 L722 140 L750 132 L768 150 L795 128 L812 142Z M120 130 L92 168 L118 160 L140 176Z" fill="#e9f2f6"/>
-    <path d="M0 300 L150 230 L280 290 L420 240 L560 300 L700 235 L860 300 L1010 240 L1200 300 L1200 440 L0 440Z" fill="#264152"/>
-    <!-- chinar/poplar trees half drowned -->
-    <g fill="#1d3a33"><path d="M90 330 l18 -70 l18 70z M130 335 l14 -55 l14 55z M1050 330 l18 -75 l18 75z M1095 335 l14 -50 l14 50z"/></g>
-    <!-- houses and shikara-style roofs -->
-    <g>
-      <rect x="230" y="318" width="70" height="40" fill="#8a6a50"/><path d="M222 318 L265 285 L308 318Z" fill="#5b3a2c"/>
-      <rect x="800" y="312" width="90" height="46" fill="#7e6149"/><path d="M790 312 L845 272 L900 312Z" fill="#4e3226"/>
-      <rect x="935" y="326" width="56" height="34" fill="#947558"/><path d="M928 326 L963 298 L998 326Z" fill="#5b3a2c"/>
-    </g>
-    <!-- rising water -->
-    <g class="wave1"><path d="M-60 350 Q 60 335 180 350 T 420 350 T 660 350 T 900 350 T 1140 350 T 1380 350 L1380 440 L-60 440Z" fill="url(#wt)" opacity=".92"/></g>
-    <!-- rescue boat -->
-    <g transform="translate(520 330)">
-      <path d="M0 22 L120 22 L100 44 L18 44Z" fill="#f5a623"/>
-      <rect x="40" y="2" width="36" height="20" fill="#e5322d"/>
-      <rect x="55" y="-18" width="4" height="22" fill="#eee"/>
-      <path d="M59 -18 L88 -10 L59 -2Z" fill="#e5322d"/>
-      <circle cx="30" cy="16" r="5" fill="#ffd9a6"/><circle cx="92" cy="16" r="5" fill="#ffd9a6"/>
-    </g>
-    <g class="wave2"><path d="M-60 372 Q 80 356 200 372 T 440 372 T 680 372 T 920 372 T 1160 372 T 1400 372 L1400 440 L-60 440Z" fill="#14506a" opacity=".95"/></g>
-    <g class="wave1"><path d="M-60 400 Q 100 386 220 400 T 460 400 T 700 400 T 940 400 T 1180 400 T 1420 400 L1420 440 L-60 440Z" fill="#0a3248"/></g>
-    <!-- rain -->
-    <g stroke="#cfe9ef" stroke-width="1.4" opacity=".35">
-      <path d="M100 20l-8 24M220 50l-8 24M340 10l-8 24M470 60l-8 24M590 25l-8 24M700 70l-8 24M830 15l-8 24M960 55l-8 24M1080 25l-8 24M1160 70l-8 24"/>
-    </g>
-  </svg>
-  <div class="hero-text">
-    <span class="badge">FLOOD RISK ASSESSMENT</span>
-    <h1>Jhelum is rising. Know your risk.</h1>
-    <p>Enter live gauge, rainfall and snowmelt readings to estimate the Ram Munshi Bagh water level and Srinagar waterlogging.</p>
-  </div>
-</section>
+<div class="container">
 
-<div class="container" id="form">
-  <div class="disclaimer"><b>Model estimate only.</b> This is not an official alert. Follow J&amp;K Disaster Management / I&amp;FC advisories and call 112 in an emergency.</div>
+    <p class="note">
+        Select a monitoring station. Its station information will be filled automatically.
+        Enter the latest weather and river measurements for prediction.
+    </p>
 
-{% if error is defined and error %}
-<div class="error"><h3>Prediction error</h3>{{ error }}</div>
-{% endif %}
+    <form method="POST">
 
-{% if results is defined and results %}
-  <div class="panel results {{ results.level }}" id="results">
-    <div class="level">{{ results.level_text }}</div>
-    <div class="cards">
-      <div class="card"><small>Predicted Ram Munshi Bagh gauge</small>
-        <h3>{{ results.gauge }} <span>ft</span></h3>
-        <div class="meter"><i data-w="{{ results.gauge_pct }}"></i></div>
-        <div class="help">Alert 18 ft - Danger 21 ft - Extreme 23 ft</div></div>
-      <div class="card"><small>Predicted urban waterlogging</small>
-        <h3>{{ results.waterlogging }} <span>cm</span></h3>
-        <div class="meter"><i data-w="{{ results.wl_pct }}"></i></div></div>
+        <h2>1. Select Monitoring Station</h2>
+
+        <label>Monitoring Station</label>
+
+        <select id="station_select" required onchange="fillStation()">
+            <option value="">Select a station</option>
+
+            <option value="JHL-GZ-001"
+                data-zone="Sangam_Anantnag_Confluence_Gauge"
+                data-category="Main_River_Gauge"
+                data-district="Anantnag">
+                Sangam – Anantnag
+            </option>
+
+            <option value="JHL-GZ-003"
+                data-zone="Pampore_Kadal_Bridge"
+                data-category="Main_River_Gauge"
+                data-district="Pulwama">
+                Pampore – Kadal Bridge
+            </option>
+        </select>
+
+        <input type="hidden" name="station_id" id="station_id" required>
+
+        <label>Monitoring Zone</label>
+        <input type="text" name="monitoring_zone"
+               id="monitoring_zone" readonly required>
+
+        <label>Zone Category</label>
+        <input type="text" name="zone_category"
+               id="zone_category" readonly required>
+
+        <label>District</label>
+        <input type="text" name="district"
+               id="district" readonly required>
+
+
+        <h2>2. Time and Season</h2>
+
+        <label>Month</label>
+        <select name="month" required>
+            <option value="">Select month</option>
+            <option value="1">January</option>
+            <option value="2">February</option>
+            <option value="3">March</option>
+            <option value="4">April</option>
+            <option value="5">May</option>
+            <option value="6">June</option>
+            <option value="7">July</option>
+            <option value="8">August</option>
+            <option value="9">September</option>
+            <option value="10">October</option>
+            <option value="11">November</option>
+            <option value="12">December</option>
+        </select>
+
+        <label>Season Window</label>
+        <select name="season_window" required>
+            <option value="">Select season window</option>
+            <option value="Spring_Snowmelt_Mar_May">
+                Spring Snowmelt (March–May)
+            </option>
+            <option value="Summer_Monsoon_Jun_Aug">
+                Summer Monsoon (June–August)
+            </option>
+            <option value="Autumn_Sept_Flood_Window">
+                Autumn Flood Window
+            </option>
+            <option value="Winter_Snowfall_Dec_Feb">
+                Winter Snowfall (December–February)
+            </option>
+        </select>
+
+
+        <h2>3. Weather Information</h2>
+
+        <label>Upper Catchment Rainfall – 24 Hours (mm)</label>
+        <input type="number" step="any"
+               name="upper_catchment_rainfall_24h_mm" required>
+
+        <label>Cumulative Rainfall – 72 Hours (mm)</label>
+        <input type="number" step="any"
+               name="cumulative_72h_rainfall_mm" required>
+
+        <label>Ambient Temperature (°C)</label>
+        <input type="number" step="any"
+               name="ambient_temp_c" required>
+
+        <label>Snowmelt Rate Index</label>
+        <input type="number" step="any"
+               name="snowmelt_rate_index" required>
+
+        <label>Soil Saturation (%)</label>
+        <input type="number" step="any"
+               name="soil_saturation_pct" required>
+
+
+        <h2>4. River and Water Management</h2>
+
+        <label>Current Sangam Gauge (ft)</label>
+        <input type="number" step="any"
+               name="current_gauge_sangam_ft" required>
+
+        <label>Current Ram Munshi Bagh Gauge (ft)</label>
+        <input type="number" step="any"
+               name="current_gauge_ram_munshi_bagh_ft" required>
+
+        <label>Current Discharge (cusecs)</label>
+        <input type="number" step="any"
+               name="current_discharge_cusecs" required>
+
+        <label>Spill Channel Utilization (%)</label>
+        <input type="number" step="any"
+               name="spill_channel_utilization_pct" required>
+
+        <label>Dewatering Pumps Active (%)</label>
+        <input type="number" step="any"
+               name="dewatering_pumps_active_pct" required>
+
+        <label>Drainage Clogging Index</label>
+        <input type="number" step="any"
+               name="drainage_clogging_index" required>
+
+
+        <button type="submit">Predict Flood Risk</button>
+
+        <button type="reset" class="reset" onclick="clearStation()">
+            Reset Form
+        </button>
+
+    </form>
+
+
+    {% if error %}
+    <div class="error">
+        <h2>Prediction Error</h2>
+        <p>{{ error }}</p>
     </div>
-    <div class="detail">
-     
-      {% if name is defined or value is defined %}<p><strong>{{ name|default('') }}</strong><br>{{ value|default('') }}</p>{% endif %}
-      
-    </div>
-  </div>
-{% endif %}
+    {% endif %}
 
-  <form method="POST" action="#results">
-    <div class="panel">
-      <h2>Monitoring station</h2>
-      <p class="sub">Pick a station to load its registered details.</p>
-      <div class="grid">
-        <div class="full">
-          <label for="station_select">Station</label>
-          <select id="station_select" required onchange="fillStation()">
-            <option value="">Choose monitoring station</option>
-            <option value="JHL-GZ-001" data-zone="Sangam_Anantnag_Confluence_Gauge" data-category="Main_River_Gauge" data-district="Anantnag">JHL-GZ-001 - Sangam Anantnag</option>
-          </select>
-        </div>
-        <div><label for="station_id">Station ID</label><input name="station_id" id="station_id" readonly required></div>
-        <div><label for="monitoring_zone">Monitoring zone</label><input name="monitoring_zone" id="monitoring_zone" readonly required></div>
-        <div><label for="zone_category">Zone category</label><input name="zone_category" id="zone_category" readonly required></div>
-        <div><label for="district">District</label><input name="district" id="district" readonly required></div>
-      </div>
-    </div>
 
-    <div class="panel">
-      <h2>Time and season</h2>
-      <p class="sub">Snowmelt in the Pir Panjal peaks in spring.</p>
-      <div class="grid">
-        <div><label for="month">Month</label>
-          <select name="month" id="month" required><option value="">Select month</option>
-            <option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option>
-          </select></div>
-        <div><label for="season_window">Season window</label>
-          <select name="season_window" id="season_window" required><option value="">Select season</option>
-            <option value="Spring_Snowmelt_Mar_May">Spring snowmelt (Mar-May)</option>
-          </select></div>
-      </div>
-    </div>
+    {% if results %}
+    <div class="result">
 
-    <div class="panel">
-      <h2>Weather and rainfall</h2>
-      <p class="sub">Latest readings from the upper catchment.</p>
-      <div class="grid">
-        <div><label for="upper_catchment_rainfall_24h_mm">24-hour rainfall (mm)</label><input type="number" step="any" id="upper_catchment_rainfall_24h_mm" name="upper_catchment_rainfall_24h_mm" required></div>
-        <div><label for="cumulative_72h_rainfall_mm">72-hour rainfall (mm)</label><input type="number" step="any" id="cumulative_72h_rainfall_mm" name="cumulative_72h_rainfall_mm" required></div>
-        <div><label for="ambient_temp_c">Temperature (°C)</label><input type="number" step="any" id="ambient_temp_c" name="ambient_temp_c" required></div>
-        <div><label for="snowmelt_rate_index">Snowmelt rate index</label><input type="number" step="any" id="snowmelt_rate_index" name="snowmelt_rate_index" required></div>
-        <div><label for="soil_saturation_pct">Soil saturation (%)</label><input type="number" step="any" id="soil_saturation_pct" name="soil_saturation_pct" required></div>
-      </div>
-    </div>
+        <h2>Flood Prediction Results</h2>
 
-    <div class="panel">
-      <h2>River and water management</h2>
-      <p class="sub">Gauges, discharge and drainage status.</p>
-      <div class="grid">
-        <div><label for="current_gauge_sangam_ft">Sangam gauge (ft)</label><input type="number" step="any" id="current_gauge_sangam_ft" name="current_gauge_sangam_ft" required></div>
-        <div><label for="current_gauge_ram_munshi_bagh_ft">Ram Munshi Bagh gauge (ft)</label><input type="number" step="any" id="current_gauge_ram_munshi_bagh_ft" name="current_gauge_ram_munshi_bagh_ft" required></div>
-        <div><label for="current_discharge_cusecs">Discharge (cusecs)</label><input type="number" step="any" id="current_discharge_cusecs" name="current_discharge_cusecs" required></div>
-        <div><label for="spill_channel_utilization_pct">Spill channel utilization (%)</label><input type="number" step="any" id="spill_channel_utilization_pct" name="spill_channel_utilization_pct" required></div>
-        <div><label for="dewatering_pumps_active_pct">Dewatering pumps active (%)</label><input type="number" step="any" id="dewatering_pumps_active_pct" name="dewatering_pumps_active_pct" required></div>
-        <div><label for="drainage_clogging_index">Drainage clogging index</label><input type="number" step="any" id="drainage_clogging_index" name="drainage_clogging_index" required></div>
-      </div>
-      <button type="submit" class="btn">ANALYSE FLOOD RISK</button>
-      <button type="button" class="btn-ghost" onclick="resetAll()">Reset all fields</button>
-    </div>
-  </form>
+        <p>
+            <b>Predicted Ram Munshi Bagh Gauge:</b>
+            {{ results.gauge }} ft
+        </p>
 
-  <div class="panel">
-    <h2>Emergency contacts</h2>
-    <div class="helplines">
-      <div><b>112</b>National emergency</div>
-      <div><b>0194-2506070</b>SDRF Kashmir (verify locally)</div>
-      <div><b>1070</b>State disaster control room</div>
+        <p>
+            <b>Predicted Urban Waterlogging Depth:</b>
+            {{ results.waterlogging }} cm
+        </p>
+
+        <h2>Classification Results</h2>
+
+        {% for name, value in results.classifications %}
+        <p><b>{{ name }}:</b> {{ value }}</p>
+        {% endfor %}
+
     </div>
-  </div>
+    {% endif %}
+
 </div>
 
-<footer>Jhelum Flood Intelligence System - Machine learning based flood prediction project for Kashmir</footer>
+<footer>
+    Jhelum Flood Intelligence System | Machine Learning Project
+</footer>
 
-<script id="saved" type="application/json">{{ saved|default({})|tojson }}</script>
+
 <script>
-function fillStation(){
-  const s=document.getElementById("station_select"), o=s.options[s.selectedIndex];
-  station_id.value=o.value||""; monitoring_zone.value=o.dataset.zone||"";
-  zone_category.value=o.dataset.category||""; district.value=o.dataset.district||"";
+function fillStation() {
+
+    const select = document.getElementById("station_select");
+    const option = select.options[select.selectedIndex];
+
+    document.getElementById("station_id").value =
+        option.value || "";
+
+    document.getElementById("monitoring_zone").value =
+        option.dataset.zone || "";
+
+    document.getElementById("zone_category").value =
+        option.dataset.category || "";
+
+    document.getElementById("district").value =
+        option.dataset.district || "";
 }
-function resetAll(){
-  document.querySelectorAll("form input, form select").forEach(e=>{e.value=""});
+
+function clearStation() {
+
+    document.getElementById("station_select").value = "";
+
+    document.getElementById("station_id").value = "";
+    document.getElementById("monitoring_zone").value = "";
+    document.getElementById("zone_category").value = "";
+    document.getElementById("district").value = "";
 }
-window.addEventListener("load",()=>{
-  let saved={};
-  try{saved=JSON.parse(document.getElementById("saved").textContent)||{};}catch(e){}
-  Object.keys(saved).forEach(k=>{const el=document.getElementsByName(k)[0]; if(el) el.value=saved[k];});
-  if(saved.station_id) document.getElementById("station_select").value=saved.station_id;
-  document.querySelectorAll(".meter i[data-w]").forEach(i=>{i.style.width=i.dataset.w+"%";});
-  const r=document.getElementById("results"); if(r) r.scrollIntoView({behavior:"smooth"});
-});
 </script>
+
 </body>
 </html>
